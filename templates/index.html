@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📄 AI Resume Analyzer</h1>
+    <p class="subtitle">
+        Upload your resume and receive an ATS score with AI-powered feedback.
+    </p>
+
+    <form id="uploadForm">
+
+        <input
+            type="file"
+            id="resume"
+            accept=".pdf"
+            required
+        >
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    <div id="loading" class="loading" style="display:none;">
+        <h3>Analyzing Resume...</h3>
+        <div class="spinner"></div>
+    </div>
+
+    <div id="result" style="display:none;">
+
+        <div class="score-container">
+
+            <div class="card">
+                <h2>ATS Score</h2>
+                <h1 id="atsScore">0</h1>
+            </div>
+
+            <div class="card">
+                <h2>Resume Score</h2>
+                <h1 id="resumeScore">0</h1>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>Professional Summary</h2>
+            <p id="summary"></p>
+        </div>
+
+        <div class="card">
+            <h2>Strengths</h2>
+            <ul id="strengths"></ul>
+        </div>
+
+        <div class="card">
+            <h2>Weaknesses</h2>
+            <ul id="weaknesses"></ul>
+        </div>
+
+        <div class="card">
+            <h2>Suggestions</h2>
+            <ul id="suggestions"></ul>
+        </div>
+
+        <div class="card">
+            <h2>ATS Breakdown</h2>
+            <table id="atsTable">
+
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+</body>
+</html>
